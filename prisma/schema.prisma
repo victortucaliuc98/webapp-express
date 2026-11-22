@@ -16,10 +16,20 @@ model Post {
   isPublic  Boolean  @default(false)
   createdAt DateTime @default(now())
   updateAt  DateTime @updatedAt
+
+  //relazione
+  category   Category @relation(fields: [categoryId], references: [id])
+  categoryId Int // FK
 }
 
 // Post e Category con relazione 1 a N
 
 model Category {
-  id Int @id @default(autoincrement()) // pk
+  id        Int      @id @default(autoincrement()) // pk
+  name      String   @unique @db.VarChar(50)
+  createdAt DateTime @default(now())
+  updateAt  DateTime @updatedAt
+
+  //relazione
+  posts Post[]
 }
