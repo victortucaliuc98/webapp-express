@@ -7,17 +7,21 @@ import prisma from '../libs/prismaClient.js';
         //Clear previus data
         //creazione di categorie
         // const categoriesNames = faker.person.fullName();
-        const categoriesNames = faker.helpers.uniqueArray(faker.person.fullName,5).map((name)=>({name}));
+        const categoriesNames = ['Re', 'Eroi', 'Casate', 'Strumenti d assedio'];
 
-        console.log(categoriesNames);
-        
+        // console.log(categoriesNames);
 
         await prisma.category.createMany({
-            data : categoriesNames,
-        })
+            data: categoriesNames.map(name => ({ name })),
+        });
+        const categories = await prisma.category.findMany()
 
+        console.log(categories);
+        
 
         //creazione di post
+
+        
     }
 
 
