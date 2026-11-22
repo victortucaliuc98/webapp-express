@@ -1,15 +1,17 @@
 // Import client di prisma
+import prisma from '../libs/prismaClient.js';
 
-function main(){
-    console.log('Logica seeder.');
-}
+  async function main(){
+        console.log('Seeder Started.');
+        //Clear previus data
+        //creazione di categorie
+        //creazione di post
+    }
 
-main().catch((e)=>{
+
+main()
+.catch((e)=>{
     console.log(e);
     process.exit(1);
     
-}).finally(
-
-
-    //TODO
-)
+}).finally(()=> prisma.$disconnect());
