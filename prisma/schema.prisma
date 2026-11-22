@@ -8,11 +8,18 @@ datasource db {
 }
 
 // MODELS
+
 model Post {
-  id        Int      @id @default(autoincrement())
+  id        Int      @id @default(autoincrement()) //pk
   title     String   @unique
   content   String   @db.Text
   isPublic  Boolean  @default(false)
   createdAt DateTime @default(now())
   updateAt  DateTime @updatedAt
+}
+
+// Post e Category con relazione 1 a N
+
+model Category {
+  id Int @id @default(autoincrement()) // pk
 }
