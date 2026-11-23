@@ -12,6 +12,7 @@ const router = express.Router();
 ;
 //index - lista dei posts (read)
 router.get('/', (req, res)=>{
+    
     res.send('questa è la lista dei post');
 })
 //SHOW - dettgli di un singolo post (read)/

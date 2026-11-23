@@ -1,5 +1,7 @@
 import express from 'express'
-import postsRouter from './routes/postRouter.js'
+import postsRouter from './routes/postsRouter.js'
+import errorsHandler from './middlewares/errorsHandler.js';
+import notFound from './middlewares/notFound.js';
 
 const app = express();
 const port = process.env.APP_PORT || 3000;
@@ -12,6 +14,11 @@ app.use(express.json());
 app.get('/', (req,res)=>{
     res.send('The Crusade History');
 });
+
+//import middleware
+
+app.use(errorsHandler);
+app.use(notFound);
 
 //start server
 
