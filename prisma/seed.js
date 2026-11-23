@@ -5,6 +5,7 @@ import prisma from '../libs/prismaClient.js';
   async function main(){
         console.log('Seeder Started.');
         //Clear previus data
+        await prisma.category.deleteMany();
         //creazione di categorie
         // const categoriesNames = faker.person.fullName();
         const categoriesNames = ['Re', 'Eroi', 'Casate', 'Strumenti d assedio'];
@@ -20,6 +21,8 @@ import prisma from '../libs/prismaClient.js';
         
 
         //creazione di post
+
+        const 
 
         
     }
