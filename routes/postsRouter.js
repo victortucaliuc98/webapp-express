@@ -1,4 +1,5 @@
 import express from "express";
+import prisma from '../libs/prismaClient.js'
 
 const router = express.Router();
 
@@ -11,13 +12,14 @@ const router = express.Router();
  */
 ;
 //index - lista dei posts (read)
-router.get('/', (req, res)=>{
-    
-    res.send('questa è la lista dei post');
+router.get('/', async (req, res)=> {
+   const posts = await prisma.post.findMany()
+    // res.send('questa è la lista dei post');
+    res.json(posts);
 })
 //SHOW - dettgli di un singolo post (read)/
 router.get('/:id', (req, res)=>{
-    const id = Number(req.params.id);
+    const id = Number(req.params.id); 
     
     res.send('dettaglio del post con ID ');
 
