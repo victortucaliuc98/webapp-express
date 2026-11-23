@@ -22,8 +22,22 @@ import prisma from '../libs/prismaClient.js';
 
         //creazione di post
 
-        const 
+        const posts = [];
+        for (let index = 0; index < 10; index++) {
+           posts.push({
+            title : faker.lorem.sentence({min: 3, max : 5}),
+            content : faker.lorem.paragraphs({min: 3, max: 8}),
+            isPublic : faker.datatype.boolean(),
+            categoryId : faker.helpers.arrayElement(categories).id
 
+           });
+            
+        }
+
+        //insert
+        await prisma.post.createMany({
+            data: posts
+        });
         
     }
 
