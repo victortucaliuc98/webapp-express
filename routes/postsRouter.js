@@ -103,8 +103,19 @@ router.post('/', async (req, res)=>{
         res.send(`Aggiornamento del post con id ${id}`);
     })
 //DESTROY - Rimozione totale di un elemento (delete)
-    router.delete('/:id', (req, res)=>{
+    router.delete('/:id', async (req, res)=>{
         const id = Number(req.params.id);
-        res.send(`Eliminazione del post con id ${id}`);
+
+        if(!Number.isInteger(id)){
+            return sendError(res, 400, 'Invalid post ID')
+        }
+
+        await prisma.post.delete({
+            where : {
+                id
+            }
+        })
+
+        res.sendStatus(204);
     })
 export default router;
