@@ -29,10 +29,14 @@ router.get('/', async (req, res)=> {
     res.json(posts);
 })
 //SHOW - dettgli di un singolo post (read)/
-router.get('/:id', (req, res)=>{
+router.get('/:id', async (req, res)=>{
     const id = Number(req.params.id); 
-    
-    res.send('dettaglio del post con ID ');
+    const post = await prisma.post.findUnique({
+        where: {
+            id,
+        }
+    })
+    res.json(post);
 
 })
 // STORE - creazione di un nuovo elemento (create)
