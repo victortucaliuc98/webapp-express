@@ -75,6 +75,14 @@ router.post('/', async (req, res)=>{
     if(!isStringValid(title) || !isStringValid(content)){
         return sendError(res, 400, 'Title and content are required');
     }
+    const category =await prisma.category.findUnique({
+        where : {
+            id : categoryId,
+        }
+    });
+    if(!category){
+        return sendError(res, 400, 'category ID not valid')
+    }
 
     const newPost = await prisma.post.create({
         data : {
