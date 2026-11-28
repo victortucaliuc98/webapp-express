@@ -66,13 +66,20 @@ router.get('/:id', async (req, res)=>{
 })
 // STORE - creazione di un nuovo elemento (create)
 router.post('/', async (req, res)=>{
-    const {title, content, isPublic, categoryID} = req.body;
+    const {title, content, isPublic, categoryId} = req.body;
 
     // console.log(body);    
 
-    const newPost = await prisma.post.create()
+    const newPost = await prisma.post.create({
+        data : {
+            title,
+            content,
+            isPublic,
+            categoryId
+        }
+    })
 
-    res.send('Creazione del nuovo post');
+    res.status(201).json(newPost);
 })
 //UPDATE - modifica di un elemento gia esistente
     router.patch('/:id', (req, res)=>{
