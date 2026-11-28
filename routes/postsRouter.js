@@ -97,10 +97,52 @@ router.post('/', async (req, res)=>{
     res.status(201).json(newPost);
 })
 //UPDATE - modifica di un elemento gia esistente
-    router.patch('/:id', (req, res)=>{
+    router.patch('/:id', async (req, res)=>{
         const id = Number(req.params.id);
+        const {title, content, isPublic, categoryId} = req.body;
+        
+        if(!Number.isInteger(id)){
+            return sendError(res, 400, 'Invalid post ID')
+        }
 
-        res.send(`Aggiornamento del post con id ${id}`);
+        const post = await prisma.post.findUnique({
+            where: {
+                id,
+            }
+        });
+
+        if(!post){
+            return sendError(res, 404, 'POST ID not found')
+        }
+
+        if (categoryId !== undefined) {
+            if (!Number.isInteger(categoryId)) {
+                return sendError(res, 400, 'Invalid category ID');
+            }
+            const category = await prisma.category.findUnique({
+                where: {
+                    id: categoryId,
+                }
+            });
+            if (!category) {
+                return sendError(res, 400, 'Category ID not valid');
+            }
+        }
+
+        const updatedPost = await prisma.post.update({
+            where: {
+                id
+            },
+            data: {
+                title,
+                content,
+                isPublic,
+                categoryId
+            }
+        });
+
+        res.status(200).json(updatedPost);
+        
     })
 //DESTROY - Rimozione totale di un elemento (delete)
     router.delete('/:id', async (req, res)=>{
