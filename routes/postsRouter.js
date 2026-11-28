@@ -13,7 +13,7 @@ const router = express.Router();
 ;
 //index - lista dei posts (read)
 router.get('/', async (req, res)=> {
-    req 
+    const limit = req.query.limit;
    const posts = await prisma.post.findMany({
     select: {
         id: true,
@@ -22,7 +22,8 @@ router.get('/', async (req, res)=> {
     },
     where:{
         isPublic : true,
-    }
+    },
+    take : limit ? Number(limit) : undefined,
    })
     // res.send('questa è la lista dei post');
     res.json(posts);
