@@ -116,14 +116,12 @@ router.post('/', async (req, res)=>{
         }
 
         if (categoryId !== undefined) {
-            if (!Number.isInteger(categoryId)) {
-                return sendError(res, 400, 'Invalid category ID');
-            }
             const category = await prisma.category.findUnique({
                 where: {
-                    id: categoryId,
+                    id: categoryId
                 }
             });
+
             if (!category) {
                 return sendError(res, 400, 'Category ID not valid');
             }
@@ -142,7 +140,7 @@ router.post('/', async (req, res)=>{
         });
 
         res.status(200).json(updatedPost);
-        
+
     })
 //DESTROY - Rimozione totale di un elemento (delete)
     router.delete('/:id', async (req, res)=>{
