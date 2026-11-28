@@ -6,6 +6,7 @@ const router = express.Router();
 // utilities
 const sendError = (res, status, message) => res.status(status).json({
     error: message,
+    status,
 });
 
 // BASE path / posts
@@ -40,26 +41,37 @@ router.get('/:id', async (req, res)=>{
     const id = Number(req.params.id); 
     if(!Number.isInteger(id)){
         
-        return sendError(res, 400, 'invalid ID')
+        return sendError(res, 400, 'invalid ID');
     }
 
     const post = await prisma.post.findUnique({
         where: {
             id,
-        }
+        },
+        include : {
+            category : true
+        },
+        omit : {
+            categoryId : true
+        },
+
     });
     //validazione esistenza post
     if(!post){
-        return sendError (res, 404, 'The Post ID is not available')
+        return sendError (res, 404, 'The Post ID is not available');
     }
 
     res.json(post);
 
 })
 // STORE - creazione di un nuovo elemento (create)
-router.post('/', (req, res)=>{
-    const body = req.body;
-    console.log(body);    
+router.post('/', async (req, res)=>{
+    const {title, content, isPublic, categoryID} = req.body;
+
+    // console.log(body);    
+
+    const newPost = await prisma.post.create()
+
     res.send('Creazione del nuovo post');
 })
 //UPDATE - modifica di un elemento gia esistente
