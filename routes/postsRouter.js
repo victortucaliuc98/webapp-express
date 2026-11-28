@@ -8,6 +8,7 @@ const sendError = (res, status, message) => res.status(status).json({
     error: message,
     status,
 });
+const isStringValid = (value) => typeof value === 'string' && value.trim() !== ''
 
 // BASE path / posts
 /**
@@ -70,13 +71,19 @@ router.post('/', async (req, res)=>{
 
     // console.log(body);    
 
+    //Validazione campi obbligatori
+    if(!isStringValid(title) || !isStringValid(content)){
+        return sendError(res, 400, 'Title and content are required');
+    }
+
     const newPost = await prisma.post.create({
         data : {
             title,
             content,
             isPublic,
             categoryId
-        }
+        },
+        
     })
 
     res.status(201).json(newPost);
