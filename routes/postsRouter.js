@@ -30,6 +30,8 @@ router.get('/', async (req, res)=> {
 })
 //SHOW - dettgli di un singolo post (read)/
 router.get('/:id', async (req, res)=>{
+
+    //validazione formato numerico intero
     const id = Number(req.params.id); 
     if(!Number.isInteger(id)){
         return (res.status(400)).json({
@@ -41,7 +43,14 @@ router.get('/:id', async (req, res)=>{
         where: {
             id,
         }
-    })
+    });
+    //validazione esistenza post
+    if(!post){
+        return res.status(404).json({
+            error: 'post ID richiesto non disponibile'
+        })
+    }
+
     res.json(post);
 
 })
