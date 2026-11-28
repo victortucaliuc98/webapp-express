@@ -110,6 +110,15 @@ router.post('/', async (req, res)=>{
             return sendError(res, 400, 'Invalid post ID')
         }
 
+
+      const post =  await prisma.post.findUnique({
+        where : {
+            id,
+        }
+       })
+       if(!post){
+        return sendError(res,404,'POST ID not found')
+       }
         await prisma.post.delete({
             where : {
                 id
