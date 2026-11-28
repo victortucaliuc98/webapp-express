@@ -31,6 +31,12 @@ router.get('/', async (req, res)=> {
 //SHOW - dettgli di un singolo post (read)/
 router.get('/:id', async (req, res)=>{
     const id = Number(req.params.id); 
+    if(!Number.isInteger(id)){
+        return (res.status(400)).json({
+            error: 'invalid ID'
+        })
+    }
+
     const post = await prisma.post.findUnique({
         where: {
             id,
