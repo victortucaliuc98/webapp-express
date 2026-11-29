@@ -15,10 +15,12 @@ app.get('/', (req,res)=>{
     res.send('The Crusade History');
 });
 
+app.use('/posts', postsRouter);
+
 //import middleware
 
-app.use(errorsHandler);
 app.use(notFound);
+app.use(errorsHandler);
 
 //start server
 

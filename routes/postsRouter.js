@@ -24,4 +24,5 @@ router.post('/', store)
     router.patch('/:id',update)
 //DESTROY - Rimozione totale di un elemento (delete)
     router.delete('/:id',destroy)
+
 export default router;
