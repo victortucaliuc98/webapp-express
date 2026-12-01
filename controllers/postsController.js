@@ -19,6 +19,9 @@ export  async function index(req, res){ const limit = req.query.limit;
         isPublic : true,
     },
     take : limit ? Number(limit) : undefined,
+    orderBy : {
+        id: 'desc',
+    },
    });
     // res.send('questa è la lista dei post');
     res.json(posts);
