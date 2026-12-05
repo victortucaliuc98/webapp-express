@@ -12,6 +12,10 @@ const port = process.env.APP_PORT || 3000;
 app.use(cors({
     origin: 'http://localhost:5173'
 }));
+
+app.use(express.static('public'));
+
+
 app.use(express.json());
 
 //routes

@@ -13,6 +13,7 @@ model Post {
   id        Int      @id @default(autoincrement()) //pk
   title     String   @unique
   content   String   @db.Text
+  image     String? 
   isPublic  Boolean  @default(false)
   createdAt DateTime @default(now())
   updateAt  DateTime @updatedAt
