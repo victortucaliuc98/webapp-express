@@ -95,6 +95,8 @@ export  async function update(req,res){
     const id = Number(req.params.id);
         const {title, content, isPublic, categoryId} = req.body;
         
+        const image = req.file ? `/uploads/${req.file.filename}` : undefined;
+
         if(!Number.isInteger(id)){
             return sendError(res, 400, 'Invalid post ID')
         }
@@ -112,7 +114,7 @@ export  async function update(req,res){
         if (categoryId !== undefined) {
             const category = await prisma.category.findUnique({
                 where: {
-                    id: categoryId
+                    id: Number(categoryId)
                 }
             });
 
@@ -128,8 +130,9 @@ export  async function update(req,res){
             data: {
                 title,
                 content,
-                isPublic,
-                categoryId
+                isPublic : isPublic? isPublic === "true" : undefined,
+                categoryId : categoryId ? Number(categoryId) : undefined,
+                image
             }
         });
 
