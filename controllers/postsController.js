@@ -14,6 +14,7 @@ export  async function index(req, res){ const limit = req.query.limit;
         id: true,
         title: true,
         isPublic : true,
+        image : true,
     },
     where:{
         isPublic : true,
