@@ -60,6 +60,8 @@ export  async function show(req,res){
 export  async function store(req,res){
     const {title, content, isPublic, categoryId} = req.body;
 
+    const image = req.file ? `/uploads/${req.file.filename}` : null;
+
     // console.log(body);    
 
     //Validazione campi obbligatori
@@ -68,7 +70,7 @@ export  async function store(req,res){
     }
     const category =await prisma.category.findUnique({
         where : {
-            id : categoryId,
+            id : Number(categoryId), 
         }
     });
     if(!category){
@@ -79,8 +81,9 @@ export  async function store(req,res){
         data : {
             title,
             content,
-            isPublic,
-            categoryId
+            isPublic : isPublic === "true",
+            categoryId : Number(categoryId),
+            image,
         },
         
     })

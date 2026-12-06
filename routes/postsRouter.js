@@ -1,5 +1,6 @@
 import express from "express";
 import { destroy, index, show, store, update } from "../controllers/postsController.js";
+import upload from "../middlewares/upload.js";
 
 
 const router = express.Router();
@@ -19,9 +20,9 @@ router.get('/',index);
 //SHOW - dettgli di un singolo post (read)/
 router.get('/:id', show);
 // STORE - creazione di un nuovo elemento (create)
-router.post('/', store)
+router.post('/', upload.single('image'), store);
 //UPDATE - modifica di un elemento gia esistente
-    router.patch('/:id',update)
+    router.patch('/:id', upload.single('image'), update)
 //DESTROY - Rimozione totale di un elemento (delete)
     router.delete('/:id',destroy)
 
